@@ -16,10 +16,11 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. CSS PROFESIONAL + BACKGROUND UMKM
+# 2. CSS PROFESIONAL + BACKGROUND UMKM + TAB HITAM TEBAL
 # ==========================================
 st.markdown("""
 <style>
+    /* ===== BACKGROUND GAMBAR UMKM ===== */
     .stApp {
         background-image: linear-gradient(rgba(241, 245, 249, 0.65), rgba(241, 245, 249, 0.65)),
                           url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80");
@@ -31,6 +32,7 @@ st.markdown("""
     }
     header[data-testid="stHeader"] { background: transparent !important; height: 0px !important; }
 
+    /* ===== TOMBOL ☰ POJOK KIRI ATAS ===== */
     button[data-testid="stExpandSidebarButton"],
     button[data-testid="stSidebarCollapsedControl"],
     [data-testid="collapsedControl"] {
@@ -45,6 +47,7 @@ st.markdown("""
     [data-testid="collapsedControl"] svg { fill: #ffffff !important; color: #ffffff !important; }
     button[data-testid="stSidebarCollapseButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
 
+    /* ===== SIDEBAR GELAP ===== */
     section[data-testid="stSidebar"] {
         background: rgba(30, 41, 59, 0.94) !important;
         backdrop-filter: blur(8px);
@@ -94,6 +97,7 @@ st.markdown("""
         font-weight: 900 !important; opacity: 1 !important;
     }
 
+    /* ===== HEADER UTAMA ===== */
     .main-title {
         font-size: 2.1rem; font-weight: 800; color: #0f172a; margin-bottom: 0.2rem;
         border-left: 6px solid #2563eb; padding-left: 14px;
@@ -106,6 +110,8 @@ st.markdown("""
         background: rgba(255, 255, 255, 0.72); border-radius: 6px;
         display: inline-block; padding: 4px 10px; font-weight: 700;
     }
+
+    /* ===== KARTU KPI ===== */
     .kpi-card {
         border-radius: 14px; padding: 1.15rem 1.3rem;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
@@ -116,6 +122,8 @@ st.markdown("""
     .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18); }
     .kpi-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; }
     .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 0.3rem; }
+
+    /* ===== KOTAK GRUP ===== */
     .group-box {
         border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
         background: rgba(255, 255, 255, 0.96) !important;
@@ -124,29 +132,34 @@ st.markdown("""
     .group-box * { color: #0f172a !important; }
     .group-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.7rem; color: #0f172a !important; }
 
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 10px; background-color: #ffffff; padding: 10px; border-radius: 14px;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08); border: 1.5px solid #94a3b8; flex-wrap: wrap;
+    /* ===== TAB NAVIGASI: PAKSA HITAM TEBAL ===== */
+    div[data-testid="stTabs"] button[data-baseweb="tab"] {
+        background-color: #f1f5f9 !important;
+        border: 1.5px solid #64748b !important;
+        border-radius: 10px !important;
+        padding: 10px 18px !important;
     }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 10px !important; padding: 10px 18px !important;
-        background-color: #f1f5f9 !important; border: 1.5px solid #64748b !important;
+    div[data-testid="stTabs"] button[data-baseweb="tab"] * {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        font-weight: 900 !important;
+        opacity: 1 !important;
+        fill: #000000 !important;
     }
-    .stTabs [data-baseweb="tab"] p,
-    .stTabs [data-baseweb="tab"] span,
-    .stTabs [data-baseweb="tab"] div {
-        background-color: #ffffff !important; color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important; font-weight: 900 !important;
-        padding: 3px 8px !important; border-radius: 6px !important;
-        display: inline-block !important; opacity: 1 !important;
+    div[data-testid="stTabs"] button[data-baseweb="tab"]:hover {
+        background-color: #e2e8f0 !important;
     }
-    .stTabs [aria-selected="true"] { background: #2563eb !important; border-color: #1d4ed8 !important; }
-    .stTabs [aria-selected="true"] p,
-    .stTabs [aria-selected="true"] span,
-    .stTabs [aria-selected="true"] div {
-        background-color: #fef08a !important; color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important; font-weight: 900 !important;
+    div[data-testid="stTabs"] button[aria-selected="true"] {
+        background: #2563eb !important;
+        border-color: #1d4ed8 !important;
     }
+    div[data-testid="stTabs"] button[aria-selected="true"] * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 900 !important;
+    }
+
+    /* ===== ALERT UTAMA ===== */
     div[data-testid="stAlert"] { border-radius: 12px !important; padding: 0.9rem 1.1rem !important; font-weight: 700 !important; }
     div[data-testid="stAlert"]:has(svg[aria-label="success"]) { background-color: #dcfce7 !important; border: 1.5px solid #22c55e !important; }
     div[data-testid="stAlert"]:has(svg[aria-label="success"]) * { color: #14532d !important; }
@@ -154,6 +167,8 @@ st.markdown("""
     div[data-testid="stAlert"]:has(svg[aria-label="info"]) * { color: #0c4a6e !important; }
     div[data-testid="stAlert"]:has(svg[aria-label="warning"]) { background-color: #fef3c7 !important; border: 1.5px solid #f59e0b !important; }
     div[data-testid="stAlert"]:has(svg[aria-label="warning"]) * { color: #78350f !important; }
+
+    /* ===== TOMBOL ===== */
     .stButton > button {
         background: linear-gradient(90deg, #2563eb, #4f46e5); color: #ffffff !important;
         border: none; border-radius: 10px; padding: 0.55rem 1.1rem;
@@ -198,8 +213,8 @@ components.html(f"""
             window.speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(teks);
             u.lang = "id-ID";
-            u.rate = 1.10;   // ceria
-            u.pitch = 1.30;  // cowok ceria (lebih tinggi sedikit)
+            u.rate = 1.10;
+            u.pitch = 1.30;
             u.volume = 1.0;
             const voice = pilihSuaraCowokCeria();
             if (voice) u.voice = voice;
@@ -207,14 +222,12 @@ components.html(f"""
             u.onstart = () => {{ sudahBerbunyi = true; }};
             window.speechSynthesis.speak(u);
 
-            // Jika berhasil masuk ke antrean bicara, hentikan interval percobaan
             if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {{
                 sudahBerbunyi = true;
             }}
         }} catch (e) {{ console.log(e); }}
     }}
 
-    // Coba otomatis berkali-kali di awal (trik autoplay)
     let percobaan = 0;
     const timer = setInterval(function() {{
         ucapkanSambutan();
@@ -224,14 +237,12 @@ components.html(f"""
         }}
     }}, 350);
 
-    // Jika suara baru siap setelah voiceschanged
     if (window.speechSynthesis) {{
         window.speechSynthesis.onvoiceschanged = function() {{
             if (!sudahBerbunyi) ucapkanSambutan();
         }};
     }}
 
-    // Cadangan: interaksi pertama langsung memutar suara jika masih terblokir
     const putarSekali = function() {{
         if (!sudahBerbunyi) ucapkanSambutan();
     }};
@@ -241,7 +252,6 @@ components.html(f"""
 </script>
 """, height=0)
 
-# Tombol cadangan di pojok
 if st.button("🔊 Putar Ulang Suara Sambutan"):
     components.html(f"""
     <script>
