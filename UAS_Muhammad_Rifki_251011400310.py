@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. CSS: SEMUA FONT HITAM + POIN PENTING TEBAL
+# 2. CSS: FONT HITAM TEBAL + ALERT PUTIH TEBAL
 # ==========================================
 st.markdown("""
 <style>
@@ -32,10 +32,10 @@ st.markdown("""
     }
     header[data-testid="stHeader"] { background: transparent !important; height: 0px !important; }
 
-    /* ===== SEMUA TEKS DI AREA UTAMA: HITAM ===== */
-    .stApp, .stApp * {
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
+    /* ===== SEMUA TEKS AREA UTAMA: HITAM (KECUALI ALERT) ===== */
+    .stApp { color: #000000 !important; }
+    .stApp :not([data-testid="stAlert"]):not([data-testid="stSidebar"]) {
+        color: #000000;
     }
 
     /* ===== TOMBOL ☰ POJOK KIRI ATAS ===== */
@@ -53,7 +53,7 @@ st.markdown("""
     [data-testid="collapsedControl"] svg { fill: #ffffff !important; color: #ffffff !important; }
     button[data-testid="stSidebarCollapseButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
 
-    /* ===== SIDEBAR GELAP: TEKS PUTIH AGAR TERBACA ===== */
+    /* ===== SIDEBAR GELAP: TEKS PUTIH ===== */
     section[data-testid="stSidebar"] {
         background: rgba(30, 41, 59, 0.94) !important;
         backdrop-filter: blur(8px);
@@ -178,27 +178,73 @@ st.markdown("""
         font-weight: 900 !important;
     }
 
-    /* ===== ALERT UTAMA: TEKS HITAM TEBAL ===== */
-    div[data-testid="stAlert"] {
-        border-radius: 12px !important; padding: 0.9rem 1.1rem !important; font-weight: 800 !important;
+    /* ===== ALERT UTAMA: PAKSA TEKS PUTIH TEBAL ===== */
+    div[data-testid="stAlert"],
+    div[data-baseweb="notification"] {
+        border-radius: 12px !important;
+        padding: 0.9rem 1.1rem !important;
+        font-weight: 800 !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="success"]) {
-        background-color: #dcfce7 !important; border: 1.5px solid #22c55e !important;
+
+    /* WARNING (peringatan CTR) */
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]),
+    div[data-baseweb="notification"]:has(svg[aria-label="warning"]) {
+        background-color: #92400e !important;
+        border: 1.5px solid #f59e0b !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="success"]) * {
-        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) *,
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) p,
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) strong,
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) em,
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) span,
+    div[data-baseweb="notification"]:has(svg[aria-label="warning"]) * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 800 !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="info"]) {
-        background-color: #e0f2fe !important; border: 1.5px solid #0284c7 !important;
+
+    /* INFO (Rekomendasi Tindakan) */
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]),
+    div[data-baseweb="notification"]:has(svg[aria-label="info"]) {
+        background-color: #1e3a5f !important;
+        border: 1.5px solid #0284c7 !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="info"]) * {
-        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) *,
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) p,
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) strong,
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) em,
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) span,
+    div[data-baseweb="notification"]:has(svg[aria-label="info"]) * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 800 !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) {
-        background-color: #fef3c7 !important; border: 1.5px solid #f59e0b !important;
+
+    /* SUCCESS */
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]),
+    div[data-baseweb="notification"]:has(svg[aria-label="success"]) {
+        background-color: #15803d !important;
+        border: 1.5px solid #22c55e !important;
     }
-    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) * {
-        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) *,
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) p,
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) strong,
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) em,
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) span,
+    div[data-baseweb="notification"]:has(svg[aria-label="success"]) * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 800 !important;
+    }
+
+    /* Pastikan alert di area utama tidak tertimpa aturan hitam global */
+    .stApp div[data-testid="stAlert"] p,
+    .stApp div[data-testid="stAlert"] strong,
+    .stApp div[data-testid="stAlert"] em,
+    .stApp div[data-testid="stAlert"] span {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 800 !important;
     }
 
     /* ===== TOMBOL: PUTIH DI ATAS BIRU ===== */
