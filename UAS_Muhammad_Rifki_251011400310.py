@@ -16,21 +16,27 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. CSS PROFESIONAL + BACKGROUND UMKM + TAB HITAM TEBAL
+# 2. CSS: SEMUA FONT HITAM + POIN PENTING TEBAL
 # ==========================================
 st.markdown("""
 <style>
     /* ===== BACKGROUND GAMBAR UMKM ===== */
     .stApp {
-        background-image: linear-gradient(rgba(241, 245, 249, 0.65), rgba(241, 245, 249, 0.65)),
+        background-image: linear-gradient(rgba(241, 245, 249, 0.72), rgba(241, 245, 249, 0.72)),
                           url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80");
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
         background-repeat: no-repeat;
-        color: #0f172a;
+        color: #000000 !important;
     }
     header[data-testid="stHeader"] { background: transparent !important; height: 0px !important; }
+
+    /* ===== SEMUA TEKS DI AREA UTAMA: HITAM ===== */
+    .stApp, .stApp * {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+    }
 
     /* ===== TOMBOL ☰ POJOK KIRI ATAS ===== */
     button[data-testid="stExpandSidebarButton"],
@@ -47,14 +53,17 @@ st.markdown("""
     [data-testid="collapsedControl"] svg { fill: #ffffff !important; color: #ffffff !important; }
     button[data-testid="stSidebarCollapseButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
 
-    /* ===== SIDEBAR GELAP ===== */
+    /* ===== SIDEBAR GELAP: TEKS PUTIH AGAR TERBACA ===== */
     section[data-testid="stSidebar"] {
         background: rgba(30, 41, 59, 0.94) !important;
         backdrop-filter: blur(8px);
         border-right: 2px solid #334155 !important;
         box-shadow: 2px 0 12px rgba(15, 23, 42, 0.25);
     }
-    section[data-testid="stSidebar"] * { color: #ffffff !important; }
+    section[data-testid="stSidebar"] * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
     section[data-testid="stSidebar"] h2 {
         color: #ffffff !important; font-size: 1.15rem !important;
         font-weight: 800 !important; border-bottom: 2px solid #475569; padding-bottom: 6px;
@@ -97,21 +106,22 @@ st.markdown("""
         font-weight: 900 !important; opacity: 1 !important;
     }
 
-    /* ===== HEADER UTAMA ===== */
+    /* ===== HEADER UTAMA: HITAM TEBAL ===== */
     .main-title {
-        font-size: 2.1rem; font-weight: 800; color: #0f172a; margin-bottom: 0.2rem;
+        font-size: 2.1rem; font-weight: 900; color: #000000 !important;
+        margin-bottom: 0.2rem;
         border-left: 6px solid #2563eb; padding-left: 14px;
-        background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(4px);
+        background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(4px);
         border-radius: 8px; padding-top: 6px; padding-bottom: 6px;
     }
-    .main-title span { color: #2563eb; }
+    .main-title span { color: #000000 !important; font-weight: 900; }
     .sub-title {
-        color: #1e293b; font-size: 0.98rem; margin-bottom: 1.4rem; padding-left: 14px;
-        background: rgba(255, 255, 255, 0.72); border-radius: 6px;
-        display: inline-block; padding: 4px 10px; font-weight: 700;
+        color: #000000 !important; font-size: 0.98rem; margin-bottom: 1.4rem; padding-left: 14px;
+        background: rgba(255, 255, 255, 0.78); border-radius: 6px;
+        display: inline-block; padding: 4px 10px; font-weight: 800;
     }
 
-    /* ===== KARTU KPI ===== */
+    /* ===== KARTU KPI: HITAM TEBAL ===== */
     .kpi-card {
         border-radius: 14px; padding: 1.15rem 1.3rem;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
@@ -120,19 +130,28 @@ st.markdown("""
         border-left-width: 6px; backdrop-filter: blur(6px);
     }
     .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18); }
-    .kpi-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; }
-    .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 0.3rem; }
+    .kpi-label {
+        font-size: 0.78rem; font-weight: 900; text-transform: uppercase;
+        letter-spacing: 0.6px; color: #000000 !important;
+    }
+    .kpi-value {
+        font-size: 1.75rem; font-weight: 900; margin-top: 0.3rem;
+        color: #000000 !important;
+    }
 
-    /* ===== KOTAK GRUP ===== */
+    /* ===== KOTAK GRUP: HITAM TEBAL ===== */
     .group-box {
         border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
         background: rgba(255, 255, 255, 0.96) !important;
         backdrop-filter: blur(6px); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
     }
-    .group-box * { color: #0f172a !important; }
-    .group-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.7rem; color: #0f172a !important; }
+    .group-box * { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+    .group-title {
+        font-size: 1.05rem; font-weight: 900; margin-bottom: 0.7rem;
+        color: #000000 !important;
+    }
 
-    /* ===== TAB NAVIGASI: PAKSA HITAM TEBAL ===== */
+    /* ===== TAB NAVIGASI: HITAM TEBAL ===== */
     div[data-testid="stTabs"] button[data-baseweb="tab"] {
         background-color: #f1f5f9 !important;
         border: 1.5px solid #64748b !important;
@@ -159,23 +178,41 @@ st.markdown("""
         font-weight: 900 !important;
     }
 
-    /* ===== ALERT UTAMA ===== */
-    div[data-testid="stAlert"] { border-radius: 12px !important; padding: 0.9rem 1.1rem !important; font-weight: 700 !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="success"]) { background-color: #dcfce7 !important; border: 1.5px solid #22c55e !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="success"]) * { color: #14532d !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="info"]) { background-color: #e0f2fe !important; border: 1.5px solid #0284c7 !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="info"]) * { color: #0c4a6e !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) { background-color: #fef3c7 !important; border: 1.5px solid #f59e0b !important; }
-    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) * { color: #78350f !important; }
+    /* ===== ALERT UTAMA: TEKS HITAM TEBAL ===== */
+    div[data-testid="stAlert"] {
+        border-radius: 12px !important; padding: 0.9rem 1.1rem !important; font-weight: 800 !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) {
+        background-color: #dcfce7 !important; border: 1.5px solid #22c55e !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="success"]) * {
+        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) {
+        background-color: #e0f2fe !important; border: 1.5px solid #0284c7 !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="info"]) * {
+        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) {
+        background-color: #fef3c7 !important; border: 1.5px solid #f59e0b !important;
+    }
+    div[data-testid="stAlert"]:has(svg[aria-label="warning"]) * {
+        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800 !important;
+    }
 
-    /* ===== TOMBOL ===== */
+    /* ===== TOMBOL: PUTIH DI ATAS BIRU ===== */
     .stButton > button {
         background: linear-gradient(90deg, #2563eb, #4f46e5); color: #ffffff !important;
         border: none; border-radius: 10px; padding: 0.55rem 1.1rem;
-        font-weight: 700; transition: 0.2s;
+        font-weight: 800; transition: 0.2s;
     }
     .stButton > button:hover { background: linear-gradient(90deg, #1d4ed8, #4338ca); transform: scale(1.02); }
-    [data-testid="stCaptionContainer"] { color: #475569 !important; }
+    .stButton > button * { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+
+    [data-testid="stCaptionContainer"] {
+        color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 700 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -349,7 +386,7 @@ kpi_items = [
 for col, (label, value, bg, fg) in zip(kpi_cols, kpi_items):
     with col:
         st.markdown(f"""
-        <div class="kpi-card" style="background: {bg}; color: {fg}; border-left-color: {fg};">
+        <div class="kpi-card" style="background: {bg}; color: #000000; border-left-color: #000000;">
             <div class="kpi-label">{label}</div>
             <div class="kpi-value">{value}</div>
         </div>
@@ -371,13 +408,15 @@ with tab1:
             fig_bar = px.bar(df_filter, x="Kampanye", y=["Klik", "Konversi"],
                              barmode="group", color_discrete_sequence=["#3b82f6", "#8b5cf6"])
             fig_bar.update_layout(paper_bgcolor="white", plot_bgcolor="white",
-                                  legend_title="Metrik", margin=dict(t=20, b=20, l=10, r=10), height=320)
+                                  legend_title="Metrik", margin=dict(t=20, b=20, l=10, r=10), height=320,
+                                  font=dict(color="#000000"))
             st.plotly_chart(fig_bar, use_container_width=True)
         with c2:
             fig_pie = px.pie(df_filter, names="Platform", values="Pengeluaran", hole=0.45,
                              color_discrete_sequence=["#3b82f6", "#8b5cf6", "#ec4899", "#10b981", "#f59e0b"])
             fig_pie.update_layout(paper_bgcolor="white", plot_bgcolor="white",
-                                  margin=dict(t=20, b=20, l=10, r=10), height=320)
+                                  margin=dict(t=20, b=20, l=10, r=10), height=320,
+                                  font=dict(color="#000000"))
             st.plotly_chart(fig_pie, use_container_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -391,7 +430,8 @@ with tab1:
             fill="tozeroy", fillcolor="rgba(139, 92, 246, 0.12)"))
         fig_line.update_layout(paper_bgcolor="white", plot_bgcolor="white",
                                xaxis_title="Tanggal", yaxis_title="Konversi",
-                               margin=dict(t=20, b=20, l=10, r=10), height=320)
+                               margin=dict(t=20, b=20, l=10, r=10), height=320,
+                               font=dict(color="#000000"))
         st.plotly_chart(fig_line, use_container_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
     else:
@@ -450,10 +490,10 @@ with tab4:
         for col, (label, value, sub, bg, fg) in zip([e1, e2, e3], eval_cards):
             with col:
                 st.markdown(f"""
-                <div class="kpi-card" style="background: {bg}; color: {fg}; border-left-color: {fg};">
+                <div class="kpi-card" style="background: {bg}; color: #000000; border-left-color: #000000;">
                     <div class="kpi-label">{label}</div>
                     <div class="kpi-value" style="font-size:1.35rem;">{value}</div>
-                    <div style="font-size:0.82rem; opacity:0.85;">{sub}</div>
+                    <div style="font-size:0.82rem; opacity:0.85; color:#000000; font-weight:700;">{sub}</div>
                 </div>
                 """, unsafe_allow_html=True)
         st.markdown("<br>", unsafe_allow_html=True)
